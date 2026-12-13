@@ -1,20 +1,115 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>DavanteDent - Gestión de Citas</title>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+    <header class="site-header">
+        <div class="header-brand">
+            <img src="assets/logo-davantedent.svg" alt="Logotipo de DavanteDent" class="header-logo">
+            <div class="header-titles">
+                <h1>DavanteDent</h1>
+                <p>Gestión de citas en recepción</p>
+            </div>
+        </div>
+    </header>
 
+    <main class="main-content">
+        <section class="seccion-formulario" aria-labelledby="form-titulo">
+            <h2 id="form-titulo">Nueva cita</h2>
 
+            <form id="form-cita" novalidate>
+                <input type="hidden" id="cita-id" name="id">
 
+                <div class="campo-formulario">
+                    <label for="fecha-cita">Fecha y hora de la cita *</label>
+                    <input type="datetime-local" id="fecha-cita" name="fechaCita" required>
+                    <span class="error-msg" id="error-fecha-cita"></span>
+                </div>
 
+                <div class="campo-formulario">
+                    <label for="nombre">Nombre *</label>
+                    <input type="text" id="nombre" name="nombre" maxlength="50" placeholder="Ej. Laura" required>
+                    <span class="error-msg" id="error-nombre"></span>
+                </div>
 
+                <div class="campo-formulario">
+                    <label for="apellidos">Apellidos *</label>
+                    <input type="text" id="apellidos" name="apellidos" maxlength="50" placeholder="Ej. García López" required>
+                    <span class="error-msg" id="error-apellidos"></span>
+                </div>
 
+                <div class="campo-formulario">
+                    <label for="dni">DNI / NIE *</label>
+                    <input type="text" id="dni" name="dni" placeholder="Ej. 12345678Z o X1234567L" required>
+                    <span class="error-msg" id="error-dni"></span>
+                </div>
 
+                <div class="campo-formulario">
+                    <label for="telefono">Teléfono *</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="Ej. 612345678" required>
+                    <span class="error-msg" id="error-telefono"></span>
+                </div>
 
+                <div class="campo-formulario">
+                    <label for="fecha-nacimiento">Fecha de nacimiento *</label>
+                    <input type="date" id="fecha-nacimiento" name="fechaNacimiento" required>
+                    <span class="error-msg" id="error-fecha-nacimiento"></span>
+                </div>
 
-<script> </script>   
+                <div class="campo-formulario campo-completo">
+                    <label for="observaciones">Observaciones (máx. 200 caracteres)</label>
+                    <textarea id="observaciones" name="observaciones" rows="3" maxlength="200" placeholder="Motivo de la consulta, alergias o notas adicionales..."></textarea>
+                    <span class="error-msg" id="error-observaciones"></span>
+                </div>
+
+                <div class="acciones-formulario">
+                    <button type="submit" id="btn-guardar" class="btn btn-primario">Guardar cita</button>
+                    <button type="reset" id="btn-cancelar" class="btn btn-secundario">Cancelar / Limpiar</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="seccion-tabla" aria-labelledby="tabla-titulo">
+            <h2 id="tabla-titulo">Listado de citas</h2>
+
+            <div class="tabla-contenedor">
+                <table id="tabla-citas">
+                    <thead>
+                        <tr>
+                            <th>Orden</th>
+                            <th>Fecha y hora</th>
+                            <th>Nombre</th>
+                            <th>Apellidos</th>
+                            <th>DNI</th>
+                            <th>Teléfono</th>
+                            <th>F. Nacimiento</th>
+                            <th>Observaciones</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-citas">
+                        <tr class="fila-vacia">
+                            <td colspan="9">dato vacío</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <address class="footer-contacto">
+            <p><strong>Clínica Dental DavanteDent</strong></p>
+            <p>C/ Mayor, 42, 28013 Madrid</p>
+            <p>Teléfono: <a href="tel:+34910123456">910 123 456</a> | Correo: <a href="mailto:recepcion@davantedent.es">recepcion@davantedent.es</a></p>
+            <p>Horario: Lunes a Viernes de 09:00 a 20:00</p>
+        </address>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>
